@@ -1,1 +1,1 @@
-Chose à discusser
+Chose à discuster
