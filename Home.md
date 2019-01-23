@@ -1,1 +1,3 @@
-Welcome to the eve wiki!
+Liens internes:
+
+ - [Brainstorming]
