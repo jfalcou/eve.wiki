@@ -1,3 +1,3 @@
-Chose à discuster
+Chose à discuster:
 
- - [ ] Les quatres operations sont add, sub, mul, div
+ - [ ] Les quatre opérations sont add, sub, mul, div
