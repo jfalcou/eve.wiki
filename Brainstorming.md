@@ -1,6 +1,6 @@
 Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item serait une bonne idée):
 
- - [ ] Les quatre opérations sont add, sub, mul, div (TODO)
+ - [ ] Les quatre opérations sont add, sub, mul, div (div et mul encore à faire)
 
  - [ ] Les constantes -> complement (~) nécessite Allbits (function ordinaire à 0 paramètre non template ?) ?
      - 24/01/19 J. les constantes seront mises en place lorsque les fonctions en aurotn besoins. Il faut en remettre le moins possible et utilisés au mieux le constructeur de wide. Allbits fait partie des trucs de bases qu'on va remettre
