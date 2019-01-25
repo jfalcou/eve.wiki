@@ -18,3 +18,18 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
    - 25/01/19 JT. Ok, mais en fait bitwise_andnot est un mauvais exemple (il y a des intrinsèques)
 
  - [ ] 25/01/19 JT. bitwise_and (par exemple et puisque déjà écrit) a une intrinsèque sse1. Rajoute-t-on sse1 où se contente-t-on du découpage sse2/avx/avx2 ? 
+
+ - [ ] 25/01/19 JT.  Il me semble que 
+
+              if constexpr( std::is_integral_v<T>     ) return _mm256_and_si256(v0,v1);
+
+      est erroné en avx et ne marche qu'en avx2.
+  
+      Il faudrait :
+ 
+      return _mm256_castps_si256(_mm256_and_ps( _mm256_castsi256_ps(a0)
+                                              , _mm256_castsi256_ps(a1)
+                                              )
+
+      et mettre l'autre en avx2, mais s'il est déjà là à cause de  EVE_SUPPORTS(avx_) ... ça va couiner
+                                );
