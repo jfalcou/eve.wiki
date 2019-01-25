@@ -15,6 +15,7 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
 
  - [ ] Pour une fonction comme bitwise_andnot qui s'écrit bitwise_and(a,complement(b)), doit-il y avoir des spécialisations scalaires et simd (si oui lesquelles) ou un bête catch all qui en ferait peut-être trop (et qui serait écrit où ?) ? 
    - 24/01/19 J. on va démarrer avec un catch all et on avisera. Quant à son emplacement physique, je pense que avoir un general/ au meme niveau que scalar/ et simd/ est envisageable
+   - 25/01/19 JT. Ok, mais en fait bitwise_andnot est un mauvais exemple (il y a des intrinsèques)
 
  - [ ] 25/01/19 JT. bitwise_and (par exemple et puisque déjà écrit) a une intrinsèque sse1. Rajoute-t-on sse1 où se contente-t-on du découpage sse2/avx/avx2 ? Il me semble qu'il va y avoir un problème car l'en-tête existante : 
        
