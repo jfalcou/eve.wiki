@@ -17,11 +17,11 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
    - 24/01/19 J. on va démarrer avec un catch all et on avisera. Quant à son emplacement physique, je pense que avoir un general/ au meme niveau que scalar/ et simd/ est envisageable
 
  - [ ] 25/01/19 JT. bitwise_and (par exemple et puisque déjà écrit) a une intrinsèque sse1. Rajoute-t-on sse1 où se contente-t-on du découpage sse2/avx/avx2 ? Il me semble qu'il va y avoir un problème car l'en-tête existante : 
-        @code
+       
          template<typename T, typename N>
          EVE_FORCEINLINE wide<T,N,sse_> bitwise_and_ ( EVE_SUPPORTS(sse2_)
                                               , wide<T,N,sse_> const& v0
                                               , wide<T,N,sse_> const& v1
                                               ) noexcept
-      @code
+      
     et la même avec sse1_ ne vont-elles pas créer une ambiguité ?
