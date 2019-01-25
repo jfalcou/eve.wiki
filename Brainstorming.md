@@ -33,5 +33,6 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
                                                  )
                                     );
 
-      et mettre l'autre en avx2, mais s'il est déjà là à cause de  EVE_SUPPORTS(avx_) ... ça va couiner
-                                );
+      et mettre l'autre en avx2, mais s'il est déjà là à cause de  EVE_SUPPORTS(avx_) ça va couiner...
+      Comment dit-on c'est pour avx mais pas pour avx2 ?
+                                
