@@ -27,9 +27,11 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
   
       Il faudrait :
  
-         if constexpr( std::is_integral_v<T> ) return _mm256_castps_si256(_mm256_and_ps( _mm256_castsi256_ps(v0)
-                                              , _mm256_castsi256_ps(v1)
-                                              )
+         if constexpr( std::is_integral_v<T> ) return _mm256_castps_si256
+                                    (_mm256_and_ps( _mm256_castsi256_ps(v0)
+                                                 , _mm256_castsi256_ps(v1)
+                                                 )
+                                    );
 
       et mettre l'autre en avx2, mais s'il est déjà là à cause de  EVE_SUPPORTS(avx_) ... ça va couiner
                                 );
