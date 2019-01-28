@@ -1,4 +1,6 @@
 Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item serait une bonne idée):
+ - [ ] 29/01/19 JT. il y a une intrinsèque xop pour bitwise_select : on prend ou on laisse ?
+
  - [ ] 29/01/19 JT. J'ai décidé de mettre les nouveaux trucs en haut de la page, plutôt qu'en bas : des contre-indications ?
 
 - [ ] 29/01/19 JT. pas de flags (genre -O3) pour la compil ?
