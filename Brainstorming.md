@@ -9,24 +9,25 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
 
  - [ ] Les quatre opérations sont add, sub, mul, div (div et mul encore à faire)
 
- - [ ] Les constantes -> complement (~) nécessite Allbits (function ordinaire à 0 paramètre non template ?) ?
+ - [X] Les constantes -> complement (~) nécessite Allbits (function ordinaire à 0 paramètre non template ?) ?
      - 24/01/19 J. les constantes seront mises en place lorsque les fonctions en aurotn besoins. Il faut en remettre le moins possible et utilisés au mieux le constructeur de wide. Allbits fait partie des trucs de bases qu'on va remettre
      - 25/01/19 JT. crée-t-on un constant/ au même niveau que function/ ? aura-t-il des sous-genres scalar/, simd/, general/ ?
 
- - [ ] Quand faut-il déclarer nos fonctions constexpr ? 
+ - [X] Quand faut-il déclarer nos fonctions constexpr ? 
    - 24/01/19 J. dès qu'elles sont évidemment constexpr. Idem pour noexcept
 
- - [ ] Les intrinsèques sont-elles constexpr ou le seront-elles à terme ?
+ - [X] Les intrinsèques sont-elles constexpr ou le seront-elles à terme ?
     - 24/01/19 J. non, ce sont des fonctions extern "C" elles ne seront jamais constexpr. C'est pour ça que wide n'a aucun membre constexpr.
     - 25/01/19 JT. cela implique-t-il que les constantes simd ne seront pas constexpr ? Comment faut-il les écrire ?
 
- - [ ] Pour une fonction comme bitwise_andnot qui s'écrit bitwise_and(a,complement(b)), doit-il y avoir des spécialisations scalaires et simd (si oui lesquelles) ou un bête catch all qui en ferait peut-être trop (et qui serait écrit où ?) ? 
+ - [X] Pour une fonction comme bitwise_andnot qui s'écrit bitwise_and(a,complement(b)), doit-il y avoir des spécialisations scalaires et simd (si oui lesquelles) ou un bête catch all qui en ferait peut-être trop (et qui serait écrit où ?) ? 
    - 24/01/19 J. on va démarrer avec un catch all et on avisera. Quant à son emplacement physique, je pense que avoir un general/ au meme niveau que scalar/ et simd/ est envisageable
    - 25/01/19 JT. Ok, mais en fait bitwise_andnot est un mauvais exemple (il y a des intrinsèques)
 
- - [ ] 25/01/19 JT. bitwise_and (par exemple et puisque déjà écrit) a une intrinsèque sse1. Rajoute-t-on sse1 où se contente-t-on du découpage sse2/avx/avx2 ? 
+ - [X] 25/01/19 JT. bitwise_and (par exemple et puisque déjà écrit) a une intrinsèque sse1. Rajoute-t-on sse1 où se contente-t-on du découpage sse2/avx/avx2 ? 
+      - 26/01/19 pas d'avx1 car trop marginal
 
- - [ ] 25/01/19 JT.  Il me semble que 
+ - [X] 25/01/19 JT.  Il me semble que 
 
               if constexpr( std::is_integral_v<T>     ) return _mm256_and_si256(v0,v1);
 
