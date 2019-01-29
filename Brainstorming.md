@@ -1,4 +1,8 @@
 Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item serait une bonne idée):
+ - [ ] 29/01/19 JT. BOOST_ASSERT_MSG est remplacé par quoi ?
+
+ - [ ] 29/01/19 JT. écrire les operateurs logical nécessite mask2logical et genmask et eux-même des comparateurs comme is_nez. Dans quel ordre fait-on tout ça ?
+
  - [ ] 29/01/19 JT. Quel mix de types pour bitwise_select simd ? De plus il y a une intrinsèque xop pour bitwise_select : on prend ou on laisse ?
  
  - [ ] 29/01/19 JT. Je croyais que requires n'était dispo qu'à partir d C++-20 et n'avait pas cette syntaxe ? D'où sort le requires utilisé ?
