@@ -1,4 +1,6 @@
 Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item serait une bonne idée):
+ - [ ] 29/01/19 JT. la multiplication nécessite la creation de constantes localement (genre type mask = Constant<type,0x00FF>();) et de Upgrade<T> 
+
  - [ ] 29/01/19 JT. BOOST_ASSERT_MSG est remplacé par quoi ?
 
  - [ ] 29/01/19 JT. écrire les operateurs logical nécessite mask2logical et genmask et eux-même des comparateurs comme is_nez. Dans quel ordre fait-on tout ça ?
