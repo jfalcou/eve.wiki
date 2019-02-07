@@ -1,3 +1,4 @@
 Liens internes:
 
  - [[Brainstorming]]
+ - [[Functions]]
