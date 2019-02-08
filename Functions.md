@@ -17,12 +17,12 @@ logical_notand, logical_ornot, logical_notor.
 --------------------------------------------------------------------------
 shifts
 
-shl/shr (arithmetique) + `operator<<` `operator>>`
+shl/shr (arithmetic) + `operator<<` `operator>>`
 bitwise_shl, bitwise_shr, bitwise_shift
 bitwise_ror, bitwise_rol, bitwise_rot 
 
 ---------------------------------------------------------------------------
-Operations fondamentales
+Fundamental operations
 
 bits  -> renvoi `bcast<as_integer<T,unsigned>>(x)`
 
