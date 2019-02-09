@@ -10,7 +10,8 @@ scalar_of_t
 --------------------------------------------------------------------------
 operators
 
-unary_plus, unary_minus : done on branch unary_ops
+unary_plus, unary_minus                              done on branch unary_ops
+
 split_mul, mul, divides, 
 logical_and, logical_or, logical_not, logical_xor, logical_andnot,
 logical_notand, logical_ornot, logical_notor. 
@@ -29,8 +30,9 @@ bits  -> renvoi `bcast<as_integer<T,unsigned>>(x)`
 
 ---------------------------------------------------------------------------
 Constants
-MZero done on branch unary_ops (used by unary_minus)
-MInf, Inf, Nan done on branch infminf
+MZero                          done on branch unary_ops (used by unary_minus)
+
+MInf, Inf, Nan                 done on branch infminf
 
 Ajout d'un objet constant constant_ pour optimization
 
