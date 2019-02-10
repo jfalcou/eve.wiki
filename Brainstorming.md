@@ -1,5 +1,6 @@
 Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item serait une bonne idée):
- - [ ] 10/02/19 JT. Je me demande si extract et insert ne pourraient pas être étendus
+ - [ ] 10/02/19 JT. Je me demande si extract et insert ne pourraient pas être étendus vu qu'on
+        les conserve.
 
       - genre extract(v0, v1) où v0 est un wide<A, N> , v1 un wide<I, M> ensemble d'indices 
        et le résultat serait un wide<A, M> contenant les choses extraites du premier 
