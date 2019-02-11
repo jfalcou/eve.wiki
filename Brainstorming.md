@@ -9,10 +9,11 @@ Choses à discuster (mettre la date et l'acronyme devant chaque nouvel item sera
       - Pour insert ce serait évidemment l'inverse on prend les élément du second paramètre
        pour les mettre dans le premier aux emplacements définis par le troisième
 
-      - Au fait comment se comportent les wide<T,1> avec les scalaires ?
-      
       - enfin y-a-t-il des possibilités nouvelles pour z=w[i] pour l'extracion et w[i]=z pour l'insertion ?  
         z et i partageant le même cardinal
+
+ - [ ] 10/02/19 JT.  Au fait comment se comportent les wide<T,1> avec les scalaires ?
+      - c'ets un type a part, rien de plus que avant.
 
  - [ ] 29/01/19 JT. Quel mix de types pour bitwise_select simd ? De plus il y a une intrinsèque xop pour bitwise_select : on prend ou on laisse ?
     - 30/01/19 JF On avait quoi avant ? XOP on garde oui
