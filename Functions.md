@@ -10,7 +10,7 @@ scalar_of_t
 --------------------------------------------------------------------------
 operators
 
-unary_plus, unary_minus                              done on branch unary_ops
+unary_plus, unary_minus                              *done on branch unary_ops*
 
 split_mul, mul, divides, 
 logical_and, logical_or, logical_not, logical_xor, logical_andnot,
@@ -18,9 +18,9 @@ logical_notand, logical_ornot, logical_notor.
 
 --------------------------------------------------------------------------
 shifts
-assert_good_shift (needs extract)  and extract              done on branches extract and shl
+assert_good_shift (needs extract)  and extract              *done on branches extract and shl*
 
-shl (arithmeticand logic) + `operator<<`         done on branch shl
+shl (arithmeticand logic) + `operator<<`         *done on branch shl*
 
 shr (arithmetic) + `operator>>`
 
@@ -35,9 +35,9 @@ bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
 
 ---------------------------------------------------------------------------
 Constants
-MZero                          done on branch unary_ops (used by unary_minus)
+MZero                          *done on branch unary_ops* (used by unary_minus)
 
-MInf, Inf, Nan                 done on branch infminf
+MInf, Inf, Nan                 *done*
 
 Ajout d'un objet constant constant_ pour optimization
 
