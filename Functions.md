@@ -18,10 +18,14 @@ logical_notand, logical_ornot, logical_notor.
 
 --------------------------------------------------------------------------
 shifts
-assert_good_shift (needs extract)
+assert_good_shift (needs extract)  and extract              done on branches extract and shl
 
-shl/shr (arithmetic) + `operator<<` `operator>>`
+shl (arithmeticand logic) + `operator<<`         done on branch shl
+
+shr (arithmetic) + `operator>>`
+
 bitwise_shl, bitwise_shr, bitwise_shift
+
 bitwise_ror, bitwise_rol, bitwise_rot 
 
 ---------------------------------------------------------------------------
