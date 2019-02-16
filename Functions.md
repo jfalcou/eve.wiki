@@ -48,7 +48,7 @@ in parallel with comparison operators :
 
 is_equal **done on branch is_equal** 
 
-is_notequal 
+is_not_equal 
 
 is_eqz   needs logical_not (common)  downgrade and shuffle (sse2)
 
