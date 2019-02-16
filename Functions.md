@@ -46,9 +46,24 @@ Classification and comparison and essential predicates
 
 in parallel with comparison operators :
 
-is_eqz, is_equal, is_notequal
+is_equal **done on branch is_equal** 
 
-is_finite, is_inf, is_nan, is_normal, signbit, is_ greater, is_greaterequal
+is_notequal 
+
+is_eqz   needs logical_not (common)  downgrade and shuffle (sse2)
+
+is_nez needs is_notequal 
+
+is_finite needs is_eqz
+
+is_inf needs abs
+
+is_unordered  needs logical_or
+
+is_nan needs is_unordered
+
+is_normal, signbit, is_ greater, is_greaterequal
+
 is_less, is_lessequal, is_lessgreater, is_unordered, fpclassify
 
 (note the underscore with is not in the standard : these functions returns logical values not bool
