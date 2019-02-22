@@ -46,13 +46,13 @@ Classification and comparison and essential predicates
 
 in parallel with comparison operators :
 
-is_equal **done on branch is_equal** 
+is_equal **done and merged** 
 
-is_not_equal 
+is_not_equal **done  and merged** 
 
-is_eqz   needs logical_not (common)  downgrade and shuffle (sse2)
+is_eqz  **done  and merged**  
 
-is_nez needs is_notequal 
+is_nez **done  and merged**  
 
 is_finite needs is_eqz
 
