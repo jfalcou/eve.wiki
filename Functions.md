@@ -22,7 +22,7 @@ assert_good_shift (needs extract)  and extract              **done on branches e
 
 shl (arithmeticand logic) + `operator<<`         **done on branch shl**
 
-shr (arithmetic) + `operator>>`
+shr (arithmetic) + `operator>>`  done on branch shr
 
 bitwise_shl, bitwise_shr, bitwise_shift
 
