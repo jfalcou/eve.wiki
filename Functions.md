@@ -1,69 +1,34 @@
+# TODO
 div  in the standard  computes quotient and remainder of integer division
 
 --------------------------------------------------------------------------
 prerequisites
-
-is_bitwise_logical (for is_equal)
 is_simd_logical
 scalar_of_t
 
 --------------------------------------------------------------------------
 operators
-
-unary_plus, unary_minus                              **done on branch unary_ops**
-
 split_mul, mul, divides, 
-logical_and, logical_or, logical_not, logical_xor, logical_andnot,
-logical_notand, logical_ornot, logical_notor. 
 
 --------------------------------------------------------------------------
 shifts
-assert_good_shift (needs extract)  and extract              **done on branches extract and shl**
-
-shl (arithmeticand logic) + `operator<<`         **done on branch shl**
-
-shr (arithmetic) + `operator>>`  done on branch shr
 
 bitwise_shl, bitwise_shr, bitwise_shift
-
 bitwise_ror, bitwise_rol, bitwise_rot 
 
 ---------------------------------------------------------------------------
 Fundamental operations
-
 bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
-
----------------------------------------------------------------------------
-Constants
-MZero                          **done on branch unary_ops** (used by unary_minus)
-
-MInf, Inf, Nan                 **done**
-
-Ajout d'un objet constant constant_ pour optimization
 
 --------------------------------------------------------------------------
 Classification and comparison and essential predicates
-
 in parallel with comparison operators :
 
-is_equal **done and merged** 
-
-is_not_equal **done  and merged** 
-
-is_eqz  **done  and merged**  
-
-is_nez **done  and merged**  
-
 is_finite needs is_eqz
-
 is_inf needs abs
-
 is_unordered  needs logical_or
-
 is_nan needs is_unordered
-
 is_normal, signbit, is_ greater, is_greaterequal
-
 is_less, is_lessequal, is_lessgreater, is_unordered, fpclassify
 
 (note the underscore with is not in the standard : these functions returns logical values not bool
@@ -73,7 +38,6 @@ is_ordered and all negative tests as is_notless etc. which differs for floating 
 also zero comparisons as is_gez etc.
 
 is_invalid
-
 is_negative, is_positive just test the signbit for reals
 
 ---------------------------------------------------------------------------
@@ -241,3 +205,21 @@ rem_pio2_cephes.hpp
 rem_pio2.hpp
 rem_pio2_medium.hpp
 rem_pio2_straight.hpp
+
+
+# Done
+- logical_and, logical_or, logical_not, logical_xor, logical_andnot,logical_notand, logical_ornot, logical_notor. 
+- assert_good_shift (needs extract)              **done on branches extract and shl**
+- shl (arithmeticand logic) + `operator<<`         **done on branch shl**
+- shr (arithmetic) + `operator>>`  done on branch shr
+
+# Merged
+- unary_plus, unary_minus 
+- extract
+- MZero                      
+- MInf, Inf, Nan             
+- constant_
+- is_equal
+- is_not_equal
+- is_eqz
+- is_nez
