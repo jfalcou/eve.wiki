@@ -2,13 +2,10 @@
 div  in the standard  computes quotient and remainder of integer division
 
 --------------------------------------------------------------------------
-prerequisites
-is_simd_logical
 scalar_of_t
 
 --------------------------------------------------------------------------
-operators
-split_mul, mul, divides, 
+split_mul, mul, divides
 
 --------------------------------------------------------------------------
 shifts
