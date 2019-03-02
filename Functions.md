@@ -205,9 +205,6 @@ rem_pio2_straight.hpp
 
 
 # Done
-- logical_and, logical_or, logical_not, logical_xor, logical_andnot,logical_notand, logical_ornot, logical_notor. 
-- assert_good_shift (needs extract)              **done on branches extract and shl**
-- shl (arithmeticand logic) + `operator<<`         **done on branch shl**
 - shr (arithmetic) + `operator>>`  done on branch shr
 
 # Merged
@@ -220,3 +217,6 @@ rem_pio2_straight.hpp
 - is_not_equal
 - is_eqz
 - is_nez
+- assert_good_shift (needs extract)         
+- shl (arithmeticand logic) + `operator<<`  
+- logical_and, logical_or, logical_not, logical_xor, logical_andnot,logical_notand, logical_ornot, logical_notor. 
