@@ -10,7 +10,7 @@ split_mul, mul, divides
 --------------------------------------------------------------------------
 shifts
 
-bitwise_shl, bitwise_shr, bitwise_shift
+bitwise_shl alias of shl
 bitwise_ror, bitwise_rol, bitwise_rot 
 
 ---------------------------------------------------------------------------
@@ -21,12 +21,8 @@ bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
 Classification and comparison and essential predicates
 in parallel with comparison operators :
 
-is_finite needs is_eqz
-is_inf needs abs
-is_unordered  needs logical_or
-is_nan needs is_unordered
-is_normal, signbit, is_ greater, is_greaterequal
-is_less, is_lessequal, is_lessgreater, is_unordered, fpclassify
+is_normal, signbit, 
+is_lessequal, is_lessgreater, fpclassify
 
 (note the underscore with is not in the standard : these functions returns logical values not bool
 in the general case)
@@ -34,7 +30,7 @@ in the general case)
 is_ordered and all negative tests as is_notless etc. which differs for floating points related entries
 also zero comparisons as is_gez etc.
 
-is_invalid
+
 is_negative, is_positive just test the signbit for reals
 
 ---------------------------------------------------------------------------
@@ -206,6 +202,13 @@ rem_pio2_straight.hpp
 
 # Done
 - shr (arithmetic) + `operator>>`  done on branch shr
+- bitwise_shr dans bitwise_shr_4_3_19
+- is_(not_)equal_with_equal_nans and is_not_nan dans Nan_equal 5 3 19
+- is_finite is_not_finite dans Is finite 5 3 19
+- is_inf and is_not_inf dans Inf 6 3 19
+- is_denormal with smallestposval  dans Is denormal 6 3 19
+ - is_ordered dans is_ordered
+ - is_not_less ans is_greater_equal over branch is_ordered dans is not less 7 3 19
 
 # Merged
 - unary_plus, unary_minus 
