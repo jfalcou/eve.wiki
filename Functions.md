@@ -1,16 +1,12 @@
 # TODO
-div  in the standard  computes quotient and remainder of integer division
 
---------------------------------------------------------------------------
 scalar_of_t
 
 --------------------------------------------------------------------------
 split_mul, mul, divides
+div  in the standard  computes quotient and remainder of integer division
 
 --------------------------------------------------------------------------
-shifts
-
-bitwise_shl alias of shl
 bitwise_ror, bitwise_rol, bitwise_rot 
 
 ---------------------------------------------------------------------------
@@ -29,7 +25,6 @@ in the general case)
 +
 is_ordered and all negative tests as is_notless etc. which differs for floating points related entries
 also zero comparisons as is_gez etc.
-
 
 is_negative, is_positive just test the signbit for reals
 
@@ -57,7 +52,7 @@ Check old code for nearbyint
 ---------------------------------------------------------------------------
 Basic operations
 
-abs, sqrt, fmod, remainder, max, min, fdim
+sqrt, fmod, remainder, max, min, fdim
 rec, frac, average, dist, sign, signnz, dec, inc, oneminus, rsqrt,saturate
 
 detail: refine_rsqrt, refine_rec
@@ -87,8 +82,7 @@ fma, fms, fnma, fnms + correct_fma
 ---------------------------------------------------------------------------
 More predicates
 
-is_denormal, is_normal, is_notdenormal, isnot_normal, is_even, is_odd
-is_equal_with equal_nans, is_not_equal_with_equal_nans, is_flint, majority
+is_normal, is_notdenormal, isnot_normal, is_even, is_odd, is_flint, majority
 
 ---------------------------------------------------------------------------
 horizontal functions
@@ -178,7 +172,7 @@ is_real, is_not_real, is_imag, is_not_imag, arg, conj, sqr_abs
 decorators
 
 plain_, pedantic_, saturated_, raw_, restricted_
-ils se palcent dans []
+ils se placent dans []
 
 ---------------------------------------------------------------------------
 saturated operations
@@ -215,6 +209,7 @@ rem_pio2_straight.hpp
 - extract
 - MZero                      
 - MInf, Inf, Nan             
+- abs
 - constant_
 - is_equal
 - is_not_equal
@@ -222,4 +217,6 @@ rem_pio2_straight.hpp
 - is_nez
 - assert_good_shift (needs extract)         
 - shl (arithmeticand logic) + `operator<<`  
+- bitwise_shl alias of shl
 - logical_and, logical_or, logical_not, logical_xor, logical_andnot,logical_notand, logical_ornot, logical_notor. 
+- is_denormal, is_equal_with equal_nans, is_not_equal_with_equal_nans
