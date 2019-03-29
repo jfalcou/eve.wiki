@@ -195,14 +195,6 @@ rem_pio2_straight.hpp
 
 
 # Done
-- shr (arithmetic) + `operator>>`  done on branch shr
-- bitwise_shr dans bitwise_shr_4_3_19
-- is_(not_)equal_with_equal_nans and is_not_nan dans Nan_equal 5 3 19
-- is_finite is_not_finite dans Is finite 5 3 19
-- is_inf and is_not_inf dans Inf 6 3 19
-- is_denormal with smallestposval  dans Is denormal 6 3 19
- - is_ordered dans is_ordered
- - is_not_less ans is_greater_equal over branch is_ordered dans is not less 7 3 19
 
 # Merged
 - unary_plus, unary_minus 
@@ -220,3 +212,11 @@ rem_pio2_straight.hpp
 - bitwise_shl alias of shl
 - logical_and, logical_or, logical_not, logical_xor, logical_andnot,logical_notand, logical_ornot, logical_notor. 
 - is_denormal, is_equal_with equal_nans, is_not_equal_with_equal_nans
+- shr (arithmetic) + `operator>>`
+- bitwise_shr
+- is_(not_)equal_with_equal_nans and is_not_nan
+- is_finite is_not_finite
+- is_inf and is_not_inf
+- is_denormal with smallestposval
+- is_ordered
+- is_not_less 
