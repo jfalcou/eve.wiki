@@ -1,13 +1,19 @@
+# CURRENTLY IN THE WORK
+
+- rec, mul, divides
+- is_normal
+
 # TODO
 
 scalar_of_t
 
 --------------------------------------------------------------------------
-split_mul, mul, divides
+split_mul
 div  in the standard  computes quotient and remainder of integer division
 
 --------------------------------------------------------------------------
 bitwise_ror, bitwise_rol, bitwise_rot 
+relative_shift (comportement par defaut comme ARM)
 
 ---------------------------------------------------------------------------
 Fundamental operations
@@ -17,26 +23,16 @@ bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
 Classification and comparison and essential predicates
 in parallel with comparison operators :
 
-is_normal, signbit, 
-is_lessequal, is_lessgreater, fpclassify
-
-(note the underscore with is not in the standard : these functions returns logical values not bool
-in the general case)
-+
-is_ordered and all negative tests as is_notless etc. which differs for floating points related entries
-also zero comparisons as is_gez etc.
-
-is_negative, is_positive just test the signbit for reals
+signbit, fpclassify
+is_not_greater
+is_nlez
+is_nltz
+is_ngtz
 
 ---------------------------------------------------------------------------
 Tests simd
 
-if_else.hpp
-if_not_else.hpp
-
-Les fonctions type: if_allbits_else etc... deviennent
-if_else(cond, var, zero_)
-
+Les fonctions type: if_allbits_else etc... deviennent if_else(cond, var, zero_)
 Masquage de fonction `inc[x<0](a)`  `inc.not[x<0](b)`;
 
 ---------------------------------------------------------------------------
@@ -53,7 +49,7 @@ Check old code for nearbyint
 Basic operations
 
 sqrt, fmod, remainder, max, min, fdim
-rec, frac, average, dist, sign, signnz, dec, inc, oneminus, rsqrt,saturate
+frac, average, dist, sign, signnz, dec, inc, oneminus, rsqrt,saturate
 
 detail: refine_rsqrt, refine_rec
 
@@ -82,7 +78,8 @@ fma, fms, fnma, fnms + correct_fma
 ---------------------------------------------------------------------------
 More predicates
 
-is_normal, is_notdenormal, isnot_normal, is_even, is_odd, is_flint, majority
+is_normal, is_notdenormal, isnot_normal
+is_even, is_odd, is_flint, majority
 
 ---------------------------------------------------------------------------
 horizontal functions
@@ -166,7 +163,7 @@ compare_equal, compare_greater_equal, compare_greater, compare_less_equal, compa
 ---------------------------------------------------------------------------
 complex provisions
 
-is_real, is_not_real, is_imag, is_not_imag, arg, conj, sqr_abs
+is_not_real, is_not_imag, arg, conj, sqr_abs
 
 ---------------------------------------------------------------------------
 decorators
@@ -193,9 +190,6 @@ rem_pio2.hpp
 rem_pio2_medium.hpp
 rem_pio2_straight.hpp
 
-
-# Done
-
 # Merged
 - unary_plus, unary_minus 
 - extract
@@ -219,4 +213,23 @@ rem_pio2_straight.hpp
 - is_inf and is_not_inf
 - is_denormal with smallestposval
 - is_ordered
+- is_unordered
 - is_not_less 
+- is_lessgreater
+- is_negative 
+- is_positive
+- is_not_greater_equal
+- is_not_less
+- is_not_lesser_equal
+- is_nez
+- is_ngez
+- is_eqz
+- is_gez
+- is_lez
+- is_ltz
+- is_gtz
+- if_else.hpp
+- if_not_else.hpp
+- is_denormal
+- is_real 
+- is_imag 
