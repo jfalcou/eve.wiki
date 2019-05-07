@@ -4,7 +4,6 @@
 - is_normal
 
 # TODO
-
 scalar_of_t
 
 --------------------------------------------------------------------------
@@ -20,20 +19,10 @@ Fundamental operations
 bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
 
 --------------------------------------------------------------------------
-Classification and comparison and essential predicates
-in parallel with comparison operators :
-
 signbit, fpclassify
-is_not_greater
-is_nlez
-is_nltz
-is_ngtz
-
 ---------------------------------------------------------------------------
 Tests simd
-
 Les fonctions type: if_allbits_else etc... deviennent if_else(cond, var, zero_)
-Masquage de fonction `inc[x<0](a)`  `inc.not[x<0](b)`;
 
 ---------------------------------------------------------------------------
 Nearest integer floating point operations 
@@ -48,8 +37,9 @@ Check old code for nearbyint
 ---------------------------------------------------------------------------
 Basic operations
 
-sqrt, fmod, remainder, max, min, fdim
-frac, average, dist, sign, signnz, dec, inc, oneminus, rsqrt,saturate
+max, min,
+sqrt, fmod, remainder,  fdim
+frac, average, dist, sign, signnz, oneminus, rsqrt,saturate
 
 detail: refine_rsqrt, refine_rec
 
@@ -78,7 +68,7 @@ fma, fms, fnma, fnms + correct_fma
 ---------------------------------------------------------------------------
 More predicates
 
-is_normal, is_notdenormal, isnot_normal
+is_normal, is_not_denormal, is_not_normal
 is_even, is_odd, is_flint, majority
 
 ---------------------------------------------------------------------------
@@ -163,7 +153,7 @@ compare_equal, compare_greater_equal, compare_greater, compare_less_equal, compa
 ---------------------------------------------------------------------------
 complex provisions
 
-is_not_real, is_not_imag, arg, conj, sqr_abs
+arg, conj, sqr_abs
 
 ---------------------------------------------------------------------------
 decorators
@@ -233,3 +223,11 @@ rem_pio2_straight.hpp
 - is_denormal
 - is_real 
 - is_imag 
+- is_not_greater
+- is_nlez
+- is_nltz
+- is_ngtz
+- dec 
+- inc
+- is_not_real 
+- is_not_imag
