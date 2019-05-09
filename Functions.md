@@ -20,7 +20,7 @@ bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
 
 --------------------------------------------------------------------------
 signbit, fpclassify
----------------------------------------------------------------------------
+
 Tests simd
 Les fonctions type: if_allbits_else etc... deviennent if_else(cond, var, zero_)
 
@@ -68,7 +68,8 @@ fma, fms, fnma, fnms + correct_fma
 ---------------------------------------------------------------------------
 More predicates
 
-is_normal, is_not_denormal, is_not_normal
+is_normal, is_not_denormal, 
+is_not_normal
 is_even, is_odd, is_flint, majority
 
 ---------------------------------------------------------------------------
