@@ -1,7 +1,8 @@
 # CURRENTLY IN THE WORK
 
 - rec, mul, divides
-- is_normal
+- rshl, rshr
+- fma, fms, fnma, fnms
 
 # TODO
 scalar_of_t
@@ -68,8 +69,6 @@ fma, fms, fnma, fnms + correct_fma
 ---------------------------------------------------------------------------
 More predicates
 
-is_normal, is_not_denormal, 
-is_not_normal
 is_even, is_odd, is_flint, majority
 
 ---------------------------------------------------------------------------
@@ -199,35 +198,41 @@ rem_pio2_straight.hpp
 - is_denormal, is_equal_with equal_nans, is_not_equal_with_equal_nans
 - shr (arithmetic) + `operator>>`
 - bitwise_shr
-- is_(not_)equal_with_equal_nans and is_not_nan
-- is_finite is_not_finite
-- is_inf and is_not_inf
-- is_denormal with smallestposval
-- is_ordered
-- is_unordered
-- is_not_less 
-- is_lessgreater
-- is_negative 
-- is_positive
-- is_not_greater_equal
-- is_not_less
-- is_not_lesser_equal
-- is_nez
-- is_ngez
-- is_eqz
-- is_gez
-- is_lez
-- is_ltz
-- is_gtz
-- if_else.hpp
-- if_not_else.hpp
-- is_denormal
-- is_real 
-- is_imag 
-- is_not_greater
-- is_nlez
-- is_nltz
-- is_ngtz
+- is_denormal.hpp
+- is_equal.hpp
+- is_equal_with_equal_nans.hpp
+- is_eqz.hpp
+- is_finite.hpp
+- is_gez.hpp
+- is_greater_equal.hpp
+- is_greater.hpp
+- is_gtz.hpp
+- is_imag.hpp
+- is_inf.hpp
+- is_less_equal.hpp
+- is_lessgreater.hpp
+- is_less.hpp
+- is_lez.hpp
+- is_ltz.hpp
+- is_nan.hpp
+- is_negative.hpp
+- is_nez.hpp
+- is_ngez.hpp
+- is_not_equal.hpp
+- is_not_equal_with_equal_nans.hpp
+- is_not_finite.hpp
+- is_not_greater_equal.hpp
+- is_not_greater.hpp
+- is_not_imag.hpp
+- is_not_inf.hpp
+- is_not_less_equal.hpp
+- is_not_less.hpp
+- is_not_nan.hpp
+- is_not_real.hpp
+- is_ordered.hpp
+- is_positive.hpp
+- is_real.hpp
+- is_unordered.hpp
 - dec 
 - inc
 - is_not_real 
