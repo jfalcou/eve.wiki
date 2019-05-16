@@ -1,6 +1,6 @@
 # CURRENTLY IN THE WORK
 
-- rec, mul, divides
+- rec, divides
 - rshl, rshr
 - fma, fms, fnma, fnms
 
@@ -21,9 +21,6 @@ bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
 
 --------------------------------------------------------------------------
 signbit, fpclassify
-
-Tests simd
-Les fonctions type: if_allbits_else etc... deviennent if_else(cond, var, zero_)
 
 ---------------------------------------------------------------------------
 Nearest integer floating point operations 
@@ -237,3 +234,4 @@ rem_pio2_straight.hpp
 - inc
 - is_not_real 
 - is_not_imag
+- mul
