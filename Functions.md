@@ -2,7 +2,6 @@
 
 - rec, divides
 - rshl, rshr
-- fma, fms, fnma, fnms
 
 # TODO
 scalar_of_t
@@ -10,30 +9,22 @@ scalar_of_t
 --------------------------------------------------------------------------
 split_mul
 div  in the standard  computes quotient and remainder of integer division
-
---------------------------------------------------------------------------
 bitwise_ror, bitwise_rol, bitwise_rot 
 relative_shift (comportement par defaut comme ARM)
 
----------------------------------------------------------------------------
 Fundamental operations
+---------------------------------------------------------------------------
 bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
-
---------------------------------------------------------------------------
 signbit, fpclassify
 
----------------------------------------------------------------------------
 Nearest integer floating point operations 
-
+---------------------------------------------------------------------------
  ceil,  floor,  trunc,  round,  nearbyint
 iceil, ifloor, itrunc, iround, inearbyint
-
 significants, clamp
 
-Check old code for nearbyint
-
----------------------------------------------------------------------------
 Basic operations
+---------------------------------------------------------------------------
 
 max, min,
 sqrt, fmod, remainder,  fdim
@@ -41,8 +32,8 @@ frac, average, dist, sign, signnz, oneminus, rsqrt,saturate
 
 detail: refine_rsqrt, refine_rec
 
----------------------------------------------------------------------------
 IEEE  Floating point manipulation functions 
+---------------------------------------------------------------------------
 
 frexp, ldexp, modf, scalbn, ilogb, logb, nextafter, copysign
 +
@@ -52,52 +43,47 @@ ifrexp, eps
 
 A verifier si fusionnable : prev, next predecessor, successor,
 
----------------------------------------------------------------------------
 bit operations
+---------------------------------------------------------------------------
 
 firstbitset, firstbitunset, ffs, clz, ctz, popcnt, bitwise_reverse
 Detail: hmsb
 
----------------------------------------------------------------------------
-fma functions
-
-fma, fms, fnma, fnms + correct_fma
-
----------------------------------------------------------------------------
 More predicates
+---------------------------------------------------------------------------
 
 is_even, is_odd, is_flint, majority
 
----------------------------------------------------------------------------
 horizontal functions
+---------------------------------------------------------------------------
 
 all, any, none, nbtrue, exactly_n
 maximum,  minimum, sum, prod
 contains, contains_c (?)
 
----------------------------------------------------------------------------
 conversions
+---------------------------------------------------------------------------
 
 cast(x, as<T>() ) cast[saturate](x, as<T>() )
 
----------------------------------------------------------------------------
 utilities
+---------------------------------------------------------------------------
 
 tenpower, twopower A VOIR SI SURVIE
 
----------------------------------------------------------------------------
 Exponential functions 
+---------------------------------------------------------------------------
 
 exp, exp2, exp10, expx2, expm1
 log, log2, log10, log1p
 
----------------------------------------------------------------------------
 Power functions 
+---------------------------------------------------------------------------
 
 pow, sqrt, rsqrt, cbrt, hypot, sqrt1pm1, sqrt_abs, nthroot
 
----------------------------------------------------------------------------
 Trigonometric functions 
+---------------------------------------------------------------------------
 
 sin, cos, tan, acos, asin, atan, atan2
 cot, acot, sec, asec, csc, acsc  
@@ -106,31 +92,30 @@ sinc, sincos
 and all variants in degree and radian (xxxdeg, xxxpi) are done with:
 `sin[deg_]`, `cos[pi_]` etc...
 
-
----------------------------------------------------------------------------
 Hyperbolic functions 
+---------------------------------------------------------------------------
 
 sinh, cosh, tanh, acosh, asinh, atanh
 sinhcosh, sinhc, sech, asech, csch, acsch
 
----------------------------------------------------------------------------
 Error and gamma functions 
+---------------------------------------------------------------------------
 
 erf, erfc, tgamma, lgamma
 erfcx, signgamma, stirling
 
----------------------------------------------------------------------------
 more minmax
+---------------------------------------------------------------------------
 
 maxnum, minnum, maxmag, minmag, maxnummag, minnummag
 
----------------------------------------------------------------------------
 Cumulative functions
+---------------------------------------------------------------------------
 
 cummax, cummin, cumsum, cumprod,
 
----------------------------------------------------------------------------
 shuffles
+---------------------------------------------------------------------------
 
 lookup
 shuffle
@@ -142,29 +127,29 @@ Modificateur de shuffle:
 
 Plus tard: interleave_first, interleave_second, deinterleave_first, deinterleave_second
 
----------------------------------------------------------------------------
 lexicographical ordering
+---------------------------------------------------------------------------
 
 compare_equal, compare_greater_equal, compare_greater, compare_less_equal, compare_less, compare_not_equal
 
----------------------------------------------------------------------------
 complex provisions
+---------------------------------------------------------------------------
 
 arg, conj, sqr_abs
 
----------------------------------------------------------------------------
 decorators
+---------------------------------------------------------------------------
 
 plain_, pedantic_, saturated_, raw_, restricted_
 ils se placent dans []
 
----------------------------------------------------------------------------
 saturated operations
+---------------------------------------------------------------------------
 
 add, sub, mul, div, inc, dec, dist supporte la syntaxe `add[saturated](x)`
 
----------------------------------------------------------------------------
 En interne
+---------------------------------------------------------------------------
 
 two_add, two_prod, two_split
 group, groups
@@ -235,3 +220,4 @@ rem_pio2_straight.hpp
 - is_not_real 
 - is_not_imag
 - mul
+- fma, fms, fnma, fnms
