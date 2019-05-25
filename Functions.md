@@ -29,6 +29,7 @@ significants, clamp
 Basic operations
 ---------------------------------------------------------------------------
 
+fma pedantic
 sqrt, fmod, remainder,  fdim
 frac, average, dist, sign, signnz, oneminus, rsqrt,saturate
 
