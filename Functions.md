@@ -1,7 +1,10 @@
 # CURRENTLY IN THE WORK
 
-- rec, divides
+- rec, divides, refine_rec
+- wide_cast and saturated wide_cast
 - rshl, rshr
+- bitofsign copysign sign signnz
+- sqr, sqr_abs
 
 # TODO
 scalar_of_t
@@ -14,23 +17,22 @@ relative_shift (comportement par defaut comme ARM)
 
 Fundamental operations
 ---------------------------------------------------------------------------
-bits  -> renvoie `bcast<as_integer<T,unsigned>>(x)`
-signbit, fpclassify
+bits  -> renvoie `bitwise_cast<as_integer<T,unsigned>>(x)`
+fpclassify
 
 Nearest integer floating point operations 
 ---------------------------------------------------------------------------
- ceil,  floor,  trunc,  round,  nearbyint
+round,  nearest
 iceil, ifloor, itrunc, iround, inearbyint
 significants, clamp
 
 Basic operations
 ---------------------------------------------------------------------------
 
-max, min,
 sqrt, fmod, remainder,  fdim
 frac, average, dist, sign, signnz, oneminus, rsqrt,saturate
 
-detail: refine_rsqrt, refine_rec
+detail: refine_rsqrt
 
 IEEE  Floating point manipulation functions 
 ---------------------------------------------------------------------------
@@ -60,11 +62,6 @@ horizontal functions
 all, any, none, nbtrue, exactly_n
 maximum,  minimum, sum, prod
 contains, contains_c (?)
-
-conversions
----------------------------------------------------------------------------
-
-cast(x, as<T>() ) cast[saturate](x, as<T>() )
 
 utilities
 ---------------------------------------------------------------------------
@@ -104,7 +101,7 @@ Error and gamma functions
 erf, erfc, tgamma, lgamma
 erfcx, signgamma, stirling
 
-more minmax
+more min max
 ---------------------------------------------------------------------------
 
 maxnum, minnum, maxmag, minmag, maxnummag, minnummag
@@ -135,7 +132,7 @@ compare_equal, compare_greater_equal, compare_greater, compare_less_equal, compa
 complex provisions
 ---------------------------------------------------------------------------
 
-arg, conj, sqr_abs
+arg, conj
 
 decorators
 ---------------------------------------------------------------------------
@@ -220,4 +217,6 @@ rem_pio2_straight.hpp
 - is_not_real 
 - is_not_imag
 - mul
+- max, min,
 - fma, fms, fnma, fnms
+- ceil, floor, trunc, 
