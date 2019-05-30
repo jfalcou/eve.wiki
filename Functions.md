@@ -11,6 +11,7 @@
 - ldexp
 - two_add, two_split, two_prod (needed for fma[pedantic_])
 - round,  nearest
+- is_flint, is_even, is_odd
 
 # TODO
 scalar_of_t
@@ -28,7 +29,8 @@ fpclassify
 Nearest integer floating point operations 
 ---------------------------------------------------------------------------
 
-iceil, ifloor, itrunc, iround, inearbyint
+iceil, ifloor, itrunc, iround, inearbyint : is there and other syntax possible ? such as : ceil[integral_] ?
+
 significants, clamp
 
 Basic operations
@@ -58,8 +60,7 @@ Detail: hmsb
 
 More predicates
 ---------------------------------------------------------------------------
-
-is_even, is_odd, is_flint, majority
+ majority : is this one needed ?
 
 horizontal functions
 ---------------------------------------------------------------------------
@@ -106,11 +107,6 @@ Error and gamma functions
 erf, erfc, tgamma, lgamma
 erfcx, signgamma, stirling
 
-more min max
----------------------------------------------------------------------------
-
-maxnum, minnum, maxmag, minmag, maxnummag, minnummag
-
 Cumulative functions
 ---------------------------------------------------------------------------
 
@@ -148,12 +144,11 @@ ils se placent dans []
 saturated operations
 ---------------------------------------------------------------------------
 
-add, sub, mul, div, inc, dec, dist supporte la syntaxe `add[saturated](x)`
+add, sub, mul, div, inc, dec, supporte la syntaxe `add[saturated](x)`
+  inc et dec peuvent déjà être conditionnés alors inc[saturated_][a>3](a) ou inc[a>3][saturated_](a) ?
 
 En interne
 ---------------------------------------------------------------------------
-
-two_add, two_prod, two_split
 group, groups
 split(), split(upper/lower)
 horn, horn1
