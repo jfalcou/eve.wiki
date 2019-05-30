@@ -3,8 +3,14 @@
 - rec, divides, refine_rec
 - wide_cast and saturated wide_cast
 - rshl, rshr
-- bitofsign copysign sign signnz
+- bitofsign copysign sign signnz frac
+- average
+- dist
 - sqr, sqr_abs
+- maxmag, inmag, maxnummag, minnummag
+- ldexp
+- two_add, two_split, two_prod (needed for fma[pedantic_])
+- round,  nearest
 
 # TODO
 scalar_of_t
@@ -13,7 +19,6 @@ scalar_of_t
 split_mul
 div  in the standard  computes quotient and remainder of integer division
 bitwise_ror, bitwise_rol, bitwise_rot 
-relative_shift (comportement par defaut comme ARM)
 
 Fundamental operations
 ---------------------------------------------------------------------------
@@ -22,7 +27,7 @@ fpclassify
 
 Nearest integer floating point operations 
 ---------------------------------------------------------------------------
-round,  nearest
+
 iceil, ifloor, itrunc, iround, inearbyint
 significants, clamp
 
@@ -30,15 +35,14 @@ Basic operations
 ---------------------------------------------------------------------------
 
 fma pedantic
-sqrt, fmod, remainder,  fdim
-frac, average, dist, sign, signnz, oneminus, rsqrt,saturate
+sqrt, fmod, remainder,  fdim, oneminus, rsqrt,saturate
 
 detail: refine_rsqrt
 
 IEEE  Floating point manipulation functions 
 ---------------------------------------------------------------------------
 
-frexp, ldexp, modf, scalbn, ilogb, logb, nextafter, copysign
+frexp, modf, scalbn, ilogb, logb, nextafter
 +
 mantissa, exponent, (exponentbits), bitinteger and bitfloating (required by nextafter) 
 lo, high, negate, negatenz, ulp, ulpdist
