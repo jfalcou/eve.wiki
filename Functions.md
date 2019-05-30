@@ -2,16 +2,16 @@
 
 - rec, divides, refine_rec
 - wide_cast and saturated wide_cast
-- rshl, rshr
-- bitofsign copysign sign signnz frac
+- rshl, rshr TO BE MERGED
+- bitofsign copysign sign signnz frac TO BE MERGED
 - average
-- dist
-- sqr, sqr_abs
-- maxmag, inmag, maxnummag, minnummag
+- dist TO BE MERGED
+- sqr, sqr_abs TO BE MERGED
+- maxmag, inmag, maxnummag, minnummag TO BE MERGED
 - ldexp
 - two_add, two_split, two_prod (needed for fma[pedantic_])
-- round,  nearest
-- is_flint, is_even, is_odd
+- round,  nearest TO BE MERGED
+- is_flint, is_even, is_odd TO BE MERGED
 
 # TODO
 scalar_of_t
