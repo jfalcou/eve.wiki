@@ -2,16 +2,14 @@
 
 - rec, divides, refine_rec
 - wide_cast and saturated wide_cast
-- rshl, rshr TO BE MERGED
-- bitofsign copysign sign signnz frac TO BE MERGED
 - average
 - dist TO BE MERGED
-- sqr, sqr_abs TO BE MERGED
 - maxmag, inmag, maxnummag, minnummag TO BE MERGED
 - ldexp
 - two_add, two_split, two_prod (needed for fma[pedantic_])
 - round,  nearest TO BE MERGED
 - is_flint, is_even, is_odd TO BE MERGED
+- arg conj TO BE MERGED
 
 # TODO
 scalar_of_t
@@ -220,3 +218,6 @@ rem_pio2_straight.hpp
 - max, min,
 - fma, fms, fnma, fnms
 - ceil, floor, trunc, 
+- rshl, rshr 
+- bitofsign copysign sign signnz frac
+- sqr, sqr_abs 
