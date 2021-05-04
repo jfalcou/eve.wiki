@@ -29,3 +29,19 @@ The problem with the second approach is that it doesn't work terribly well for `
 You cannot add an arbitrary number < alignment to `aligned_ptr` and neither you can load a `wide` of bigger cardinality from it.
 
 Therefore at the moment we think that cardinality should be attached to the iterator.
+
+## Fundamental iterator interface
+
+This is not a complete iterator interface but it's the very minimum.
+We propose that the operations for iterators should be in `eve` namespace and be extensible via `tagged_dispatch`.
+
+* `eve::load[ignore](it)` (for input) or `eve::store[ignore](it)` (for output)
+
+For ptr or aligned ptr these operate on wide. However for `zip_iterator` they should operate on `tuple` of components. There should be some type traits way to get the type that iterators operate on, like `eve::wide_value_type` or smth.
+
+* operator+=(std::ptrdiff_t n) [n must be divisible by cardinality<I>]
+
+We need to be able to advance. For unrolling we need to be able to advance by multiple cardinalities at one step. We also don't have a single example of an iterator where this can't be an arbitrary number divisible by cardinality, so we don't see any reason to relax this requirement.
+
+These two requirements enough for implementing something like `any` or `transform` in-place.
+
