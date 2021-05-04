@@ -39,15 +39,15 @@ We propose that the operations for iterators should be in `eve` namespace and be
 
 For ptr or aligned ptr these operate on wide. However for `zip_iterator` they should operate on `tuple` of components. There should be some type traits way to get the type that iterators operate on, like `eve::wide_value_type` or smth.
 
-* operator+=(std::ptrdiff_t n) [n must be divisible by cardinality<I>]
+* `operator+=(std::ptrdiff_t n)` [n must be divisible by cardinality<I>]
 
 We need to be able to advance. For unrolling we need to be able to advance by multiple cardinalities at one step. We also don't have a single example of an iterator where this can't be an arbitrary number divisible by cardinality, so we don't see any reason to relax this requirement.
 
-* std::ptrdiff_t operator-(sentinel<I>, I)
+* `std::ptrdiff_t operator-(sentinel<I>, I)`
 
 For unrolling we need to be able to compute the distance between beginning and end.
 
-* bool operator==(I, sentinel<I>), bool operator==(I, I)
+* `bool operator==(I, sentinel<I>)`, `bool operator==(I, I)`
 
 We need to be able to compare against the end and against some specific positions.
 
