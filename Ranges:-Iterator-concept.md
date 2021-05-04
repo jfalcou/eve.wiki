@@ -62,12 +62,16 @@ Which leads us to believe that we need to concepts of iterators: `aligned` and `
 There should be a way to cast from `aligned` to `unaligned`.
 Something like `zip_iterator` would be `aligned` if at least one of its components is `aligned`.
 
-There is no way to provide a general purpose cast from `unaligned` to `aligned` since there is zip where some components might be aligned while the other are not.
+There is no way to provide a general purpose cast from `unaligned` to `aligned` since there is zip where some components might be aligned while the other are not. On the other hand I'd expect to be able to do `strlen` like algorithms on `aligned`, maybe this should be `partially_aligned` or smth.
 
 To tell the library that the iterator is `aligned` we can use a traits mechanism:
 Iterator might define an internal typedef `unaligned_iterator`.
 We can access it via: `eve::unaligned<I>`.
 `unaligned` can be explicitly convertible from `aligned`. This would require to put and `explicit operator T*` in aligned_ptr.
+
+## Requirement to go to an aligned iteration.
+
+For pointer we can compute a `previous_aligned_address` and iterate faster from that point. The suggestion is to allow a hook into a `previous_aligned_address`. `previous_aligned_address` should return an `aligned` iterator where `unaligned` is the original iterator.
 
 ## Requirements to do zip
 
