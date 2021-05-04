@@ -122,7 +122,8 @@ struct mismatch_t {
     sentinel<I1> l1,  // we need to have different types for begin/end
     I2 f2,
     P p,
-  ) const -> std::pair<unaligned_iterator<I1>, unaligned_iterator<I2>> // We need to strip alignment from result type
+  ) const 
+ -> std::pair<unaligned_iterator<I1>, unaligned_iterator<I2>> // We need to strip alignment from result type
   {
     // We need to understand the cardinality we operate on. Each iterator has it's cardinality. 
     // Traits can supply custom cardinality.
@@ -146,8 +147,8 @@ struct mismatch_t {
        });
 
     // After zip we need to undo our zipping. The find will already deal with unwrapping alignments.
-    return std::pair{ cardinality_cast<cardinality<I1>>(r1), cardinality_cast<cardinality<I2>>(r2),
-    };
+    return std::pair{ cardinality_cast<cardinality<I1>>(r1), 
+                      cardinality_cast<cardinality<I2>>(r2) };
   }
 
   // Using default equality
@@ -156,7 +157,8 @@ struct mismatch_t {
   auto operator()(auto traits, I1 f1, sentinel<I1> l1, I2 l2) const
     -> std::pair<unaligned_iterator<I1>, unaligned_iterator<I2>>
  {
-    // Equality can only be applied to the same type. Assuming we can `load(as_)` we can have a converting_iterator.
+    // Equality can only be applied to the same type. 
+    // Assuming we can `load(as_)` we can have a converting_iterator.
     using common_t = std::common_type<value_type<I1>, value_type<I2>>;
 
     auto [r1, r2] = operator()(
