@@ -118,12 +118,14 @@ struct mismatch_t {
            >
   auto operator()(
     auto traits,
-    I1 f1, sentinel<I1> l1,  // Since we can do aligned/non-aligned pointers - we need to have different types for begin/end
+    I1 f1,            // Since we can do aligned/non-aligned pointers 
+    sentinel<I1> l1,  // we need to have different types for begin/end
     I2 f2,
     P p,
   ) const -> std::pair<unaligned_iterator<I1>, unaligned_iterator<I2>> // We need to strip alignment from result type
   {
-    // We need to understand the cardinality we operate on. Each iterator has it's cardinality. Traits can supply custom cardinality.
+    // We need to understand the cardinality we operate on. Each iterator has it's cardinality. 
+    // Traits can supply custom cardinality.
     auto N = select_cardinality(traits, eve::cardinality<I1>{}, eve::cardinality<I2>{});
 
     // Get a zipped range, length == to the [f1, l1)
