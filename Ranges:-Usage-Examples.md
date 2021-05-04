@@ -1,5 +1,3 @@
-# Ranges: Usage Examples
-
 Here we highlight the ways in which we would like the usage of the ranges library to look like.
 
 ### helpers
