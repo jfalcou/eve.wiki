@@ -69,5 +69,19 @@ Iterator might define an internal typedef `unaligned_iterator`.
 We can access it via: `eve::unaligned<I>`.
 `unaligned` can be explicitly convertible from `aligned`. This would require to put and `explicit operator T*` in aligned_ptr.
 
+## Requirements to do zip
 
+The main requirement to do zip is to ensure consistent cardinality between components.
+For example `zip(const int*, const char*)` would have to operate on cardinality of `int`.
 
+One way to do it would be to have a `eve::cardinality_cast<N>(I)` which again has to be a customisation point.
+This implies existence of `unaligned_pointer<T, eve::fixed<N>>` or something that attaches a cardinality to a pointer.
+
+However, just cardinality is not enough.
+For very many algorithms we need to do conversions to the biggest type.
+This implies that we need to
+* identify that biggest type, which is not trivial when `zip_iterator` is one of the components.
+* replace an iterator with a converting iterator. At the simplest level this can use `eve::convert` for individual parts but we maybe want to hook into individual parts as well.
+* convert back from converting iterators to the input ones, expected by the user.
+
+At the moment not going to suggest how this should look like.
