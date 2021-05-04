@@ -1,7 +1,4 @@
-This document outlines explicitly what do we want and do not want from the ranges library.
-
-
-## GOALS
+# GOALS
 
 ### Potential for all STL algorithms
 Even though some algorithms like sort, remove or merge require quite complicated simd operations that I don’t see in our immediate future, we have to have a clear understanding on how we would like them to look.
@@ -20,7 +17,7 @@ Even though we want simplicity by default, SIMD is mostly about efficiency, so w
 ### One argument type for callbacks
 There are maybe some incentives to use different register width within the same algorithm. However it makes writing custom predicates much more complicated. Consider a trick with implementing is_space with a shuffle on sse4. We want to just be able to pass that to find without needing to deal with different wide cardinalities.
 
-## NON-GOALS
+# NON-GOALS
 
 ### Non contiguous ranges
 Theoretically using gather and scatter we could implement support for non contiguous ranges. However, we believe it to be a very niche use case and do not take it into account at the moment.
