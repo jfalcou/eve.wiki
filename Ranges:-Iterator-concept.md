@@ -43,5 +43,31 @@ For ptr or aligned ptr these operate on wide. However for `zip_iterator` they sh
 
 We need to be able to advance. For unrolling we need to be able to advance by multiple cardinalities at one step. We also don't have a single example of an iterator where this can't be an arbitrary number divisible by cardinality, so we don't see any reason to relax this requirement.
 
-These two requirements enough for implementing something like `any` or `transform` in-place.
+* std::ptrdiff_t operator-(sentinel<I>, I)
+
+For unrolling we need to be able to compute the distance between beginning and end.
+
+* bool operator==(I, sentinel<I>), bool operator==(I, I)
+
+We need to be able to compare against the end and against some specific positions.
+
+These requirements enough for implementing a simplified `any` or `transform` in-place.
+
+## Requirements to do find
+
+For find we have an extra requirement - we need to be able to represent an arbitrary position in our input range.
+However, the `aligned_ptr` does not allow us to do that.
+
+Which leads us to believe that we need to concepts of iterators: `aligned` and `unaligned`.
+There should be a way to cast from `aligned` to `unaligned`.
+Something like `zip_iterator` would be `aligned` if at least one of its components is `aligned`.
+
+There is no way to provide a general purpose cast from `unaligned` to `aligned` since there is zip where some components might be aligned while the other are not.
+
+To tell the library that the iterator is `aligned` we can use a traits mechanism:
+Iterator might define an internal typedef `unaligned_iterator`.
+We can access it via: `eve::unaligned<I>`.
+`unaligned` can be explicitly convertible from `aligned`. This would require to put and `explicit operator T*` in aligned_ptr.
+
+
 
