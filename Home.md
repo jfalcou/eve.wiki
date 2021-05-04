@@ -2,4 +2,4 @@ Liens internes:
 
  - [[Brainstorming]]
  - [[Functions]]
- - [[Ranges-design]]
+ - [[Ranges: goals]]
