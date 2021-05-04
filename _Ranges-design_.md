@@ -6,36 +6,36 @@ Most code was not compiled so can contain some naive issues.
 
 ## GOALS
 
-__Potential for all STL algorithms__<br/>
+### Potential for all STL algorithms
 Even though some algorithms like sort, remove or merge require quite complicated simd operations that I don’t see in our immediate future, we have to have a clear understanding on how we would like them to look.
 
-__ZIP support__<br/>
+### ZIP support
 There are two ways of structuring data: AoS (array of structs) and SoA (structs of arrays). For SIMD however using AoS is much worse since one would need to do complicated shuffles in order to extract fields. Which means we need to support SoA as a first class citizen - hense ZIP.
 
-__Close to STL / ranges interface by default__<br/>
+### Close to STL / ranges interface by default
 C++ developers are familiar with STL and we want to capitalize on that experience. However in some cases the STL interfaces will be extremely inefficient (for example - copy_if requires to know the output size in SIMD implementation), in which case we want to be very explicit about it and guarantee compilation breakage.
 
 _Alternative_: we can sacrifice the consistency with STL in order to be internally consistent, for example since we need to know the output size for copy_if we can demand it for transform as well.
 
-__Customizability__<br/>
+### Customisability 
 Even though we want simplicity by default, SIMD is mostly about efficiency, so we want to provide nobs to tweak things like unrolling, guarantee that the range length is divisible by the cardinality of the register etc. The specific tweaks are algorithm specific.
 
-__One argument type for callbacks__<br/>
+### One argument type for callbacks
 There are maybe some incentives to use different register width within the same algorithm. However it makes writing custom predicates much more complicated. Consider a trick with implementing is_space with a shuffle on sse4. We want to just be able to pass that to find without needing to deal with different wide cardinalities.
 
 ## NON-GOALS
 
-__Non contiguous ranges__<br/>
+### Non contiguous ranges
 Theoretically using gather and scatter we could implement support for non contiguous ranges. However, we believe it to be a very niche use case and do not take it into account at the moment.
 
-__Conceptually different iterator/sentinel types__<br/>
+### Conceptually different iterator/sentinel types
 Though std::ranges found a great use out of smth like counted ranges, we do not yet see how to incorporate them efficiently
 
 ## Usage examples
 
 First let’s have a look at the interface level with some examples
 
-__helpers__
+### helpers
 
 A typedef for a vector to use aligned allocator.
 ```
@@ -48,7 +48,7 @@ A complex predicate that the user might want to avoid unrolling
 auto complex_check = [threshold = eve::wide<float>(0.3f)](eve::wide<float> x) { return eve::sin(x) < threshold; };
 ```
 
-__find a number__
+### find a number
 
 ```
 find(int const*, int const*, int) -> int const*
@@ -57,7 +57,7 @@ find(std::vector<int> const&, int) -> std::vector<int>::const_iterator
 
 This use-case illustrates that we need to do one of two things: either propagate iterators all the way through the system or have some sort of interface unification on the top level.
 
-__find a number matching some condition__
+### find a number matching some condition
 
 ```
 find_if(int const*, int const*, [](eve::wide<int> x) { return x > 5; }) -> int const*
@@ -68,7 +68,7 @@ We are illustrating here that the predicate always accepts
 wide\<int\> and the user does not have to deal with different
 widths. This is especially useful if the user needs to drop down to the intrinsic level from eve.
 
-__find with aligned start__
+### find with aligned start
 
 ```
 find(aligned_ptr<int const>, int const*, int) -> int const*
@@ -78,7 +78,7 @@ find(aligned_vector<int> const&, int) -> aligned_vector<int>::const_iterator
 We should be able to pass an `aligned_ptr` instead of the first argument.
 However we can't return `aligned_ptr` since the position might be not aligned.
 
-__Disable unrolling__
+### disable unrolling
 
 ```
 find(eve::ranges::no_unrolling, eve::aligned_ptr<float const>, float const*, complex_check) -> float const*
@@ -87,7 +87,7 @@ find(eve::ranges::no_unrolling, const aligned_vector<float>&, complex_check) -> 
 
 The default unrolling in my experiments should probably be 4. However, the user should be able to tweak it. When she has a complicated check - the unroll should be disabled by the user. One possible way to control it is with optional traits parameter.
 
-__Aligned end__
+### aligned end
 
 ```
 find(eve::ranges::aligned_from_both_sides(aligned_vector<float>::const_iterator, aligned_vector<float>::const_iterator),
@@ -96,7 +96,7 @@ find(eve::ranges::aligned_from_both_sides(aligned_vector<float>::const_iterator,
 
 When executing implementing a both multithreaded and simd optimized search, we can control the division in sub ranges. In this case we might want to align both sides so there are no ends to clean up for most threads. EVE should support this. One way'd be to pass aligned_ptr for both begin/end or here we use example of `aligned_from_both_sides` helper.
 
-__Mismatch using find__
+### Mismatch using find
 
 Fundamentally, mismatch and find are the same algorithm, just operating on zipped ranges. We need to take into account the conversions.
 If with other examples we were quite sure on how it's going to look, this one is very much up in the air.
