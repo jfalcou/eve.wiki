@@ -109,7 +109,7 @@ bool any_of(I _f, S _l, P p) {
   // because otherwise doing &*std::vector<int>::iterator is not legal.
   if (_f == _l) return false;
 
-  auto [f, l] = cast_range(_f, _l);
+  auto [f, l] = make_range(_f, _l);
   detail::any_impl impl{any_traits, p};
 
   return iteration::for_each(f, l, impl).action == Action::Break;
