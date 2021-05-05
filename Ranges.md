@@ -7,3 +7,4 @@ Most code was not compiled so can contain some naive issues.
 * [[Ranges: Goals]]
 * [[Ranges: Usage Examples]]
 * [[Ranges: Iterator Concept]]
+* [[Ranges: Stories sketch]]
