@@ -8,3 +8,4 @@ Most code was not compiled so can contain some naive issues.
 * [[Ranges: Usage Examples]]
 * [[Ranges: Iterator Concept]]
 * [[Ranges: Stories sketch]]
+* [[Ranges: Generate is weird]]
