@@ -9,3 +9,4 @@ Most code was not compiled so can contain some naive issues.
 * [[Ranges: Iterator Concept]]
 * [[Ranges: Stories sketch]]
 * [[Ranges: Generate is weird]]
+* [[Ranges: tuple<wide,...> is not that simple]]
