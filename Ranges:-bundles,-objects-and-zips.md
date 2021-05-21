@@ -49,6 +49,7 @@ And we should be able to use it in most places where we can use `wide`.
 There are 2 important consequences of thinking in terms of `objects`:
 
 * comparisons and such on two `bundle` should return `eve::logical` where it's one register, `and` across all wides.
+  pixel == pixel returns 1 bool. pixel < pixel -> lexycographical compare and we can do a tag_dispatch to not do that.
 * we have a really nice place to customise `eve` operations: we can just `tag_dispatch` for our object.
 
 ## Reflection for aggregates.
