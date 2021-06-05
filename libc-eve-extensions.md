@@ -22,10 +22,10 @@ uint64_t const* find_u64(uint64_t const* f, uint64_t const* l, uint64_t x);
 ...
 uint32_t* remove(uint32_t* f, uint32_t* l, uint32_t x);
 ...
-void sort_i32(int32_t const* f, int32_t const* l);
-void sort_u32(uint32_t const* f, uint32_t const* l);
-void sort_decending_i32(int32_t const* f, int32_t const* l);
-void sort_decending_u32(uint32_t const* f, uint32_t const* l);
+void sort_i32(int32_t* f, int32_t* l);
+void sort_u32(uint32_t* f, uint32_t* l);
+void sort_decending_i32(int32_t* f, int32_t* l);
+void sort_decending_u32(uint32_t* f, uint32_t* l);
 ```
 
 It achieves 2 things:
