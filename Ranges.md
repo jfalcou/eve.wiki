@@ -11,4 +11,3 @@ Most code was not compiled so can contain some naive issues.
 * [[Ranges: Generate is weird]]
 * [[Ranges: tuple<wide,...> is not that simple]]
 * [[Ranges: bundles, objects and zips]]
-* [[Ranges: more information about operation]]
