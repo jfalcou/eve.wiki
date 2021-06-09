@@ -12,3 +12,4 @@ Most code was not compiled so can contain some naive issues.
 * [[Ranges: tuple<wide,...> is not that simple]]
 * [[Ranges: bundles, objects and zips]]
 * [[Ranges: reduce interface]]
+* [[Ranges: scan shuffle naming problem]]
