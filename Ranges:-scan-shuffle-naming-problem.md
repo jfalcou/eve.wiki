@@ -21,4 +21,6 @@ A better option is to compute the scan in both halves, bcast left sum and mix (o
 The problem is:
 
 The first case shuffle should be called `slide_right(a, b, n)` or `shift_right(a, b, n)`
-However how to call the second ones I'm completely blank. 
+However how to call the second ones I'm completely blank.
+Alternative to having a proper named shuffles in avx case is to do intrinsics in place.
+But that seems a touch icky.
