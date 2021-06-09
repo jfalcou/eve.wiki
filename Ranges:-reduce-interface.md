@@ -54,7 +54,8 @@ struct count_if_ : one_range_interface<count_if_>
             using signed_int = std::make_signed_t<test_t::value_type>>;
             using ints       = eve::wide<signed_int, typename test_t::cardinal>;
             return eve::bit_cast(test(x), eve::as_<ints>{});
-          }
+          },
+          int(-1)
        );                    
      }
   }
